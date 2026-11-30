@@ -28,6 +28,15 @@
   })(window,document,'script','dataLayer','GTM-PKNB6RWX');</script>
   <!-- End Google Tag Manager -->
 
+  <!-- Google tag (gtag.js) - Google Ads: AW-16850383725 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16850383725"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-16850383725');
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,6 +65,11 @@
         'tema': 'bpc_idoso',
         'origem': origem
       });
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-16850383725/r3xTCJb2hPcbEO3m8eI-'
+        });
+      }
     }
   </script>
   <style>
