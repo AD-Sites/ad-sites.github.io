@@ -15,6 +15,14 @@
   <meta property="og:title" content="Tercius Marpe Estoque | Foto do Estoque em Salvador - BA">
   <meta property="og:description" content="Contagem, auditoria e balanço físico de estoque com coletores de código de barras para lojas de shopping, lojas de fábrica e comércios em Salvador - BA.">
 
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WTS25LPW');</script>
+  <!-- End Google Tag Manager -->
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,35 +49,15 @@
     };
 
     /**
-     * Configuracao centralizada de WhatsApp & Rastreamento GTM/DataLayer.
-     * Preencher `WHATSAPP_NUMERO` com DDI+DDD+numero (ex: "5571999999999") quando confirmado.
+     * Rastreamento GTM/DataLayer para cliques no WhatsApp.
      */
-    var WHATSAPP_NUMERO = "";
-    var MENSAGEM_PADRAO = "Olá! Vim pelo site da Tercius Marpe Estoque em Salvador e gostaria de um orçamento para contagem/auditoria de estoque.";
-
     window.dataLayer = window.dataLayer || [];
-    function abrirWhatsApp(origem, mensagemCustom) {
+    function trackWhatsApp(origem) {
       window.dataLayer.push({
         event: "click_whatsapp",
         origem_cta: origem || "lp_cta",
         url: window.location.href
       });
-
-      if (WHATSAPP_NUMERO && WHATSAPP_NUMERO.trim().length >= 12) {
-        var msg = encodeURIComponent(mensagemCustom || MENSAGEM_PADRAO);
-        window.open("https://wa.me/" + WHATSAPP_NUMERO.trim() + "?text=" + msg, "_blank", "noopener,noreferrer");
-        return false;
-      }
-
-      var modal = document.getElementById("modal-preview-wpp");
-      if (modal) {
-        var origemLabel = document.getElementById("preview-cta-origem");
-        if (origemLabel) {
-          origemLabel.textContent = origem || "Botão WhatsApp";
-        }
-        modal.classList.remove("hidden");
-      }
-      return false;
     }
   </script>
 
@@ -87,6 +75,10 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amberbrand-400/30 pb-20 sm:pb-0">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTS25LPW"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- Barra Superior de Cobertura -->
   <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2.5 px-4 text-center border-b border-white/10">
@@ -118,11 +110,11 @@
         <a href="#duvidas" class="hover:text-navy-900 transition">Dúvidas</a>
       </nav>
 
-      <button type="button" onclick="return abrirWhatsApp('header_topo')"
-              class="inline-flex items-center gap-2 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer shrink-0">
+      <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tercius%20Marpe%20Estoque%20em%20Salvador%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20contagem%2Fauditoria%20de%20estoque." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('header_topo')"
+         class="inline-flex items-center gap-2 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer shrink-0">
         <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
         <span>Pedir Orçamento</span>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -150,11 +142,11 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 pt-1">
-          <button type="button" onclick="return abrirWhatsApp('hero_cta')"
-                  class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-7 py-4 rounded-xl shadow-lg transition min-h-[54px] cursor-pointer">
+          <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tercius%20Marpe%20Estoque%20em%20Salvador%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20contagem%2Fauditoria%20de%20estoque." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('hero_cta')"
+             class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-7 py-4 rounded-xl shadow-lg transition min-h-[54px] cursor-pointer">
             <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
             <span>Solicitar Orçamento no WhatsApp</span>
-          </button>
+          </a>
           <a href="#05"
              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base px-6 py-4 rounded-xl transition min-h-[54px]">
             <span>Ver Como Funciona</span>
@@ -199,10 +191,10 @@
               <span class="text-slate-700 text-sm"><strong>Estimativa ágil e transparente:</strong> prazo e orçamento sob medida para o tamanho da sua loja.</span>
             </li>
           </ul>
-          <button type="button" onclick="return abrirWhatsApp('hero_card')"
-                  class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition min-h-[52px] cursor-pointer">
+          <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tercius%20Marpe%20Estoque%20em%20Salvador%20e%20gostaria%20de%20receber%20uma%20estimativa%20para%20minha%20loja." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('hero_card')"
+             class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition min-h-[52px] cursor-pointer">
             <span>Receber Estimativa no WhatsApp</span>
-          </button>
+          </a>
           <p class="text-[11px] text-slate-500 text-center leading-snug">
             Atendimento comercial direto para lojas e depósitos em Salvador - BA.
           </p>
@@ -299,10 +291,10 @@
               <li>• Base limpa para Bling, Tiny, Linx e outros ERPs</li>
             </ul>
           </div>
-          <button type="button" onclick="return abrirWhatsApp('card_contagem', 'Olá! Preciso de um orçamento para contagem/inventário de estoque em Salvador.')"
-                  class="mt-6 w-full bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+          <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Preciso%20de%20um%20or%C3%A7amento%20para%20contagem%2Finvent%C3%A1rio%20de%20estoque%20em%20Salvador." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('card_contagem')"
+             class="mt-6 w-full inline-flex items-center justify-center bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
             Cotar Contagem de Estoque
-          </button>
+          </a>
         </article>
 
         <!-- G2: Auditoria -->
@@ -319,10 +311,10 @@
               <li>• Respaldo objetivo para sócios e gerência</li>
             </ul>
           </div>
-          <button type="button" onclick="return abrirWhatsApp('card_auditoria', 'Olá! Preciso de uma auditoria imparcial de estoque em Salvador.')"
-                  class="mt-6 w-full bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+          <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Preciso%20de%20uma%20auditoria%20imparcial%20de%20estoque%20em%20Salvador." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('card_auditoria')"
+             class="mt-6 w-full inline-flex items-center justify-center bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
             Solicitar Auditoria no WhatsApp
-          </button>
+          </a>
         </article>
 
         <!-- G3: Balanco -->
@@ -339,10 +331,10 @@
               <li>• Execução planejada sem atrapalhar vendas</li>
             </ul>
           </div>
-          <button type="button" onclick="return abrirWhatsApp('card_balanco', 'Olá! Gostaria de orçamento para balanço completo de loja em Salvador.')"
-                  class="mt-6 w-full bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+          <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20balan%C3%A7o%20completo%20de%20loja%20em%20Salvador." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('card_balanco')"
+             class="mt-6 w-full inline-flex items-center justify-center bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
             Cotar Balanço de Loja
-          </button>
+          </a>
         </article>
       </div>
 
@@ -587,11 +579,11 @@
         Fale agora pelo WhatsApp, informe o ramo e tamanho aproximado da sua loja e receba nossa proposta para contagem, auditoria ou balanço completo.
       </p>
       <div class="pt-2">
-        <button type="button" onclick="return abrirWhatsApp('cta_final')"
-                class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl transition min-h-[54px] cursor-pointer">
+        <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tercius%20Marpe%20Estoque%20em%20Salvador%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20contagem%2Fauditoria%20de%20estoque." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('cta_final')"
+           class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl transition min-h-[54px] cursor-pointer">
           <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
           <span>Solicitar Orçamento Pelo WhatsApp</span>
-        </button>
+        </a>
       </div>
     </div>
   </section>
@@ -600,43 +592,26 @@
   <footer class="bg-navy-950 text-slate-300 py-10 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
       <div>
-        <p class="font-display text-lg font-bold text-white">Tercius Marpe Estoque</p>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Contagem, Auditoria e Balanço Físico de Estoque · Salvador - BA</p>
+        <p class="font-display text-lg font-bold text-white">Tercius Marpe Estoque · Marpe Inventários</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">MARPE INVENTARIOS E TOMBAMENTOS LTDA · CNPJ 18.720.945/0001-43</p>
+        <p class="text-xs text-slate-400 mt-1">Contagem, Auditoria e Balanço Físico de Estoque · Atendimento em Salvador - BA · WhatsApp (85) 98887-1676</p>
       </div>
       <div class="flex flex-col sm:items-end gap-2 text-xs text-slate-400">
         <button type="button" onclick="document.getElementById('modal-lgpd').classList.remove('hidden')"
                 class="text-amberbrand-400 hover:underline font-semibold cursor-pointer">
           Política de Privacidade (LGPD)
         </button>
-        <p>Versão 1 — Página de apresentação e captação em Salvador/BA</p>
+        <p>marpeinventarios@gmail.com · © 2026 Marpe Inventários</p>
       </div>
     </div>
   </footer>
 
   <!-- Botão Flutuante WhatsApp -->
-  <button type="button" onclick="return abrirWhatsApp('floating_btn')" aria-label="Conversar no WhatsApp"
-          class="fixed bottom-5 right-5 z-50 bg-wpp-500 hover:bg-wpp-600 text-white px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 font-bold text-sm transition cursor-pointer">
+  <a href="https://wa.me/5585988871676?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tercius%20Marpe%20Estoque%20em%20Salvador%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20contagem%2Fauditoria%20de%20estoque." target="_blank" rel="noopener noreferrer" onclick="trackWhatsApp('floating_btn')" aria-label="Conversar no WhatsApp"
+     class="fixed bottom-5 right-5 z-50 bg-wpp-500 hover:bg-wpp-600 text-white px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 font-bold text-sm transition cursor-pointer">
     <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
     <span>Orçamento WhatsApp</span>
-  </button>
-
-  <!-- Modal Preview WhatsApp (Exibido enquanto WHATSAPP_NUMERO estiver pendente na v1) -->
-  <div id="modal-preview-wpp" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="bg-white text-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h3 class="font-display text-lg font-bold text-navy-900">Prévia v1 — WhatsApp em Ativação</h3>
-        <button type="button" onclick="document.getElementById('modal-preview-wpp').classList.add('hidden')" class="text-slate-500 hover:text-navy-900 font-bold text-lg cursor-pointer">✕</button>
-      </div>
-      <p class="text-sm leading-relaxed">
-        Esta é a <strong>primeira versão de prévia</strong> da Landing Page da <strong>Tercius Marpe Estoque</strong>. O botão (<code id="preview-cta-origem" class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CTA</code>) já dispara o evento <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">click_whatsapp</code> no DataLayer.
-      </p>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        Assim que o número oficial de WhatsApp (<code class="bg-slate-100 px-1 rounded">5571...</code>) for confirmado, todos os botões passarão a abrir a conversa diretamente com mensagem pré-preenchida.
-      </p>
-      <button type="button" onclick="document.getElementById('modal-preview-wpp').classList.add('hidden')"
-              class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">Entendido</button>
-    </div>
-  </div>
+  </a>
 
   <!-- Modal LGPD -->
   <div id="modal-lgpd" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
