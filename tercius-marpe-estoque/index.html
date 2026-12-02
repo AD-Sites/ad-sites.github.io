@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tercius Marpe Estoque | Contagem, Auditoria e Balanço de Estoque em Salvador - BA</title>
+  <meta name="description" content="Serviço terceirizado de contagem física, auditoria e balanço de estoque em Salvador - BA. Coletores de código de barras, verificação de salão + depósito e entrega da Foto do Estoque.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ad-sites.github.io/tercius-marpe-estoque/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230B192C%22/><text x=%2250%25%22 y=%2264%25%22 text-anchor=%22middle%22 font-size=%2252%22 font-family=%22Arial,sans-serif%22 font-weight=%22bold%22 fill=%22%23F5B727%22>TM</text></svg>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ad-sites.github.io/tercius-marpe-estoque/">
+  <meta property="og:title" content="Tercius Marpe Estoque | Foto do Estoque em Salvador - BA">
+  <meta property="og:description" content="Contagem, auditoria e balanço físico de estoque com coletores de código de barras para lojas de shopping, lojas de fábrica e comércios em Salvador - BA.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: { 700: '#1D3557', 800: '#132642', 900: '#0B192C', 950: '#07111F' },
+            amberbrand: { 400: '#F5B727', 500: '#D99B16', 600: '#B8800C' },
+            slatebg: { 50: '#F8FAFC', 100: '#F1F5F9' },
+            wpp: { 500: '#25D366', 600: '#1EBE5D' }
+          }
+        }
+      }
+    };
+
+    /**
+     * Configuracao centralizada de WhatsApp & Rastreamento GTM/DataLayer.
+     * Preencher `WHATSAPP_NUMERO` com DDI+DDD+numero (ex: "5571999999999") quando confirmado.
+     */
+    var WHATSAPP_NUMERO = "";
+    var MENSAGEM_PADRAO = "Olá! Vim pelo site da Tercius Marpe Estoque em Salvador e gostaria de um orçamento para contagem/auditoria de estoque.";
+
+    window.dataLayer = window.dataLayer || [];
+    function abrirWhatsApp(origem, mensagemCustom) {
+      window.dataLayer.push({
+        event: "click_whatsapp",
+        origem_cta: origem || "lp_cta",
+        url: window.location.href
+      });
+
+      if (WHATSAPP_NUMERO && WHATSAPP_NUMERO.trim().length >= 12) {
+        var msg = encodeURIComponent(mensagemCustom || MENSAGEM_PADRAO);
+        window.open("https://wa.me/" + WHATSAPP_NUMERO.trim() + "?text=" + msg, "_blank", "noopener,noreferrer");
+        return false;
+      }
+
+      var modal = document.getElementById("modal-preview-wpp");
+      if (modal) {
+        var origemLabel = document.getElementById("preview-cta-origem");
+        if (origemLabel) {
+          origemLabel.textContent = origem || "Botão WhatsApp";
+        }
+        modal.classList.remove("hidden");
+      }
+      return false;
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberbrand-400/30 pb-20 sm:pb-0">
+
+  <!-- Barra Superior de Cobertura -->
+  <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2.5 px-4 text-center border-b border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-amberbrand-400"></span>
+      <span>Atendimento exclusivo em <strong class="text-white">Salvador - BA</strong> · Lojas de Shopping, Lojas de Fábrica e Comércios</span>
+    </div>
+  </div>
+
+  <!-- Header Sticky -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#01" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-amberbrand-400 flex items-center justify-center font-display font-extrabold text-base shadow-sm shrink-0">
+          TM
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-extrabold text-base sm:text-lg text-navy-900">Tercius Marpe Estoque</span>
+          <span class="block text-[11px] sm:text-xs font-medium text-slate-500">Contagem &amp; Auditoria · Salvador/BA</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#contagem" class="hover:text-navy-900 transition">Contagem</a>
+        <a href="#auditoria" class="hover:text-navy-900 transition">Auditoria</a>
+        <a href="#balanco" class="hover:text-navy-900 transition">Balanço</a>
+        <a href="#05" class="hover:text-navy-900 transition">Como Funciona</a>
+        <a href="#para-quem" class="hover:text-navy-900 transition">Segmentos</a>
+        <a href="#duvidas" class="hover:text-navy-900 transition">Dúvidas</a>
+      </nav>
+
+      <button type="button" onclick="return abrirWhatsApp('header_topo')"
+              class="inline-flex items-center gap-2 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer shrink-0">
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+        <span>Pedir Orçamento</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 01. HERO / DOBRA 1 -->
+  <section id="01" class="relative bg-navy-900 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,183,39,0.16),transparent_55%)]"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amberbrand-400 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+          <span>📍 Salvador - BA</span>
+          <span>·</span>
+          <span>Contagem, Auditoria e Balanço Terceirizado</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight text-white">
+          Tenha a <span class="text-amberbrand-400">Foto Real do Seu Estoque</span> sem parar suas vendas
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Equipe externa especializada com <strong>coletores de código de barras</strong> para contar salão e depósito da sua loja em Salvador — com relatório direto ao ponto do que existe disponível e do que precisa repor.
+        </p>
+
+        <div class="bg-navy-950/75 border border-amberbrand-400/30 rounded-xl p-4 text-xs sm:text-sm text-slate-200">
+          <strong class="text-amberbrand-400">Foco do atendimento:</strong> Lojas de shopping, lojas de fábrica, polos têxteis e comércios não-alimentícios em Salvador com itens padronizados.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button type="button" onclick="return abrirWhatsApp('hero_cta')"
+                  class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-7 py-4 rounded-xl shadow-lg transition min-h-[54px] cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+            <span>Solicitar Orçamento no WhatsApp</span>
+          </button>
+          <a href="#05"
+             class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base px-6 py-4 rounded-xl transition min-h-[54px]">
+            <span>Ver Como Funciona</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+          <span>✓ Zero hora extra da sua equipe</span>
+          <span>•</span>
+          <span>✓ Salão + depósito conferidos</span>
+          <span>•</span>
+          <span>✓ Auditoria imparcial</span>
+        </div>
+      </div>
+
+      <!-- Card Lateral: O que voce recebe -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amberbrand-600">Entregável Principal</p>
+              <h2 class="font-display text-xl font-extrabold text-navy-900">Foto do Seu Estoque</h2>
+            </div>
+            <span class="text-xs font-bold bg-navy-900 text-amberbrand-400 px-3 py-1 rounded-full">Salvador/BA</span>
+          </div>
+          <p class="text-sm text-slate-600 font-medium">Ao solicitar uma proposta no WhatsApp, informando ramo e porte da loja, você já sabe:</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span class="text-slate-700 text-sm"><strong>Contagem física real:</strong> salão e depósito bipados item a item com coletores próprios.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span class="text-slate-700 text-sm"><strong>O que está disponível vs. divergências:</strong> identifique furos e erros de lançamento sem viés interno.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span class="text-slate-700 text-sm"><strong>Lista clara de reposição:</strong> compre com precisão sem empatar caixa em mercadoria repetida.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span class="text-slate-700 text-sm"><strong>Estimativa ágil e transparente:</strong> prazo e orçamento sob medida para o tamanho da sua loja.</span>
+            </li>
+          </ul>
+          <button type="button" onclick="return abrirWhatsApp('hero_card')"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition min-h-[52px] cursor-pointer">
+            <span>Receber Estimativa no WhatsApp</span>
+          </button>
+          <p class="text-[11px] text-slate-500 text-center leading-snug">
+            Atendimento comercial direto para lojas e depósitos em Salvador - BA.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. BARRA DE CREDIBILIDADE -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="p-3.5 rounded-xl bg-slatebg-50 border border-slate-200/80">
+        <p class="font-display text-lg sm:text-xl font-bold text-navy-900">Coletores Próprios</p>
+        <p class="text-xs text-slate-600 mt-0.5">Leitura por código de barras</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slatebg-50 border border-slate-200/80">
+        <p class="font-display text-lg sm:text-xl font-bold text-navy-900">Salão + Depósito</p>
+        <p class="text-xs text-slate-600 mt-0.5">Verificação física completa</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slatebg-50 border border-slate-200/80">
+        <p class="font-display text-lg sm:text-xl font-bold text-navy-900">Auditoria Imparcial</p>
+        <p class="text-xs text-slate-600 mt-0.5">Equipe externa independente</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slatebg-50 border border-slate-200/80">
+        <p class="font-display text-lg sm:text-xl font-bold text-navy-900">Salvador - BA</p>
+        <p class="text-xs text-slate-600 mt-0.5">Shoppings, polos e comércio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. O PROBLEMA / DOR DE CONTRATAÇÃO -->
+  <section class="py-16 sm:py-20 bg-slatebg-100 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-rose-600 mb-2">Por que contar por conta própria costuma falhar</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mb-3">
+          Seu sistema diz que tem produto, mas o vendedor não acha na prateleira?
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Quando o estoque físico não bate com o sistema, você perde venda na boca do caixa, compra mercadoria repetida e toma decisão no escuro.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Sintoma 01</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Hora extra cara que não resolve a divergência</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Colocar vendedores para contar cansa a equipe, gera erros manuais e, no dia seguinte, o sistema continua sem bater com o salão.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Sintoma 02</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Ruptura na vitrine e dinheiro parado no depósito</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Peças que sumiram do sistema geram perda de venda imediata, enquanto itens esquecidos no fundo do estoque empatam capital.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Sintoma 03</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Falta de imparcialidade na conferência interna</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Erros de lançamento, trocas mal registradas ou desvios dificilmente aparecem quando a própria equipe interna faz a conferência.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2">Sintoma 04</div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Grandes auditorias burocráticas e fora de realidade</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Empresas gigantes demoram dias para responder, exigem contratos longos e não dão atenção ágil para lojas de shopping ou comércio local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. SERVIÇOS E ESPECIALIDADES (ÂNCORAS DE CONGRUÊNCIA GOOGLE ADS) -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+      <div class="text-center max-w-3xl mx-auto">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-600 mb-2">Soluções Sob Medida em Salvador</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mb-3">
+          Contagem, Auditoria e Balanço Físico de Estoque
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Sua equipe continua focada em atender e vender enquanto executamos a conferência organizada da sua loja.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- G1: Contagem -->
+        <article id="contagem" class="scroll-mt-24 bg-slatebg-50 rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amberbrand-400 flex items-center justify-center font-display font-bold text-base mb-5">01</div>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Contagem e Inventário de Estoque</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Levantamento físico completo de prateleiras, araras, gôndolas e estoque fechado com coletores de código de barras para atualizar seu saldo real.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li>• Mapeamento por setor (salão e depósito)</li>
+              <li>• Conferência ágil de grades e SKUs</li>
+              <li>• Base limpa para Bling, Tiny, Linx e outros ERPs</li>
+            </ul>
+          </div>
+          <button type="button" onclick="return abrirWhatsApp('card_contagem', 'Olá! Preciso de um orçamento para contagem/inventário de estoque em Salvador.')"
+                  class="mt-6 w-full bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+            Cotar Contagem de Estoque
+          </button>
+        </article>
+
+        <!-- G2: Auditoria -->
+        <article id="auditoria" class="scroll-mt-24 bg-navy-900 text-white rounded-2xl p-7 border border-navy-800 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amberbrand-400/20 text-amberbrand-400 flex items-center justify-center font-display font-bold text-base mb-5">02</div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Auditoria e Conferência de Furos</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Verificação externa 100% imparcial para identificar divergências entre estoque físico e sistema, apontando sobras, faltas e pontos de atenção.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+              <li>• Equipe independente sem viés interno</li>
+              <li>• Recontagem de divergências críticas</li>
+              <li>• Respaldo objetivo para sócios e gerência</li>
+            </ul>
+          </div>
+          <button type="button" onclick="return abrirWhatsApp('card_auditoria', 'Olá! Preciso de uma auditoria imparcial de estoque em Salvador.')"
+                  class="mt-6 w-full bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+            Solicitar Auditoria no WhatsApp
+          </button>
+        </article>
+
+        <!-- G3: Balanco -->
+        <article id="balanco" class="scroll-mt-24 bg-slatebg-50 rounded-2xl p-7 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amberbrand-400 flex items-center justify-center font-display font-bold text-base mb-5">03</div>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Balanço Completo de Loja</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Ideal para virada de mês, troca de coleção, pré-balanço contábil ou organização pós-temporada sem sobrecarregar seus vendedores.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li>• Retrato fiel de salão + estoque anexo</li>
+              <li>• Relatório claro do que precisa repor</li>
+              <li>• Execução planejada sem atrapalhar vendas</li>
+            </ul>
+          </div>
+          <button type="button" onclick="return abrirWhatsApp('card_balanco', 'Olá! Gostaria de orçamento para balanço completo de loja em Salvador.')"
+                  class="mt-6 w-full bg-white hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+            Cotar Balanço de Loja
+          </button>
+        </article>
+      </div>
+
+      <!-- Sitelinks #02 e #03: Lojas de Shopping vs Lojas de Fabrica e Rua -->
+      <div class="grid md:grid-cols-2 gap-6 pt-2">
+        <div id="02" class="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amberbrand-600 bg-amberbrand-400/15 px-3 py-1 rounded-full mb-3">Lojas de Shopping em Salvador</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900 mb-2">Para Lojistas e Franqueados de Shoppings</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Atendimento alinhado à rotina de lojas de vestuário, calçados, bolsas, cosméticos, óticas, eletrônicos e franquias nos shoppings de Salvador (Salvador Shopping, Shopping da Bahia, Barra, Paralela, Bela Vista, Salvador Norte, Piedade, Lapa, Itaigara).
+          </p>
+          <p class="text-xs font-semibold text-navy-800">✓ Organização por arara, grade e prateleira sem travar o atendimento ao cliente.</p>
+        </div>
+
+        <div id="03" class="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amberbrand-600 bg-amberbrand-400/15 px-3 py-1 rounded-full mb-3">Polos Têxteis &amp; Comércio de Rua</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900 mb-2">Para Lojas de Fábrica, Depósitos e Comércio</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Conferência de alto volume para lojas de fábrica, polos têxteis (Uruguai / Bahia Têxtil Center, Calçada, Comércio, Av. Sete, Pituba), autopeças e lojas de utilidades ou materiais com itens padronizados.
+          </p>
+          <p class="text-xs font-semibold text-navy-800">✓ Conciliação real entre caixas fechadas no depósito e peças expostas no salão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. TECNOLOGIA & DIFERENCIAL (#04 Coletores de Barras) -->
+  <section id="04" class="scroll-mt-24 py-16 sm:py-20 bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-400">Mecanismo de Precisão</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
+          Coletores de Código de Barras + Relatório "Foto do Estoque"
+        </h2>
+        <p class="text-slate-300 text-base leading-relaxed">
+          Nada de papel e caneta ou planilhas confusas que ninguém consegue ler depois. Levamos equipamentos próprios de leitura óptica para acelerar a conferência e entregar um diagnóstico acionável.
+        </p>
+        <div class="space-y-3 pt-1">
+          <div class="bg-navy-800/80 border border-white/10 rounded-xl p-4">
+            <h3 class="font-display text-base font-bold text-amberbrand-400">1. O que você realmente tem disponível</h3>
+            <p class="text-sm text-slate-300 mt-1">Saldo físico consolidado por produto, validado em salão e depósito.</p>
+          </div>
+          <div class="bg-navy-800/80 border border-white/10 rounded-xl p-4">
+            <h3 class="font-display text-base font-bold text-amberbrand-400">2. O que precisa repor com prioridade</h3>
+            <p class="text-sm text-slate-300 mt-1">Visão prática dos itens em ruptura ou baixo giro para negociar com fornecedores sem achismo.</p>
+          </div>
+          <div class="bg-navy-800/80 border border-white/10 rounded-xl p-4">
+            <h3 class="font-display text-base font-bold text-amberbrand-400">3. Divergências conferidas com rigor</h3>
+            <p class="text-sm text-slate-300 mt-1">Recontagem nas diferenças relevantes para você confiar 100% nos números antes de ajustar o sistema.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparativo -->
+      <div class="lg:col-span-6">
+        <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200">
+          <h3 class="font-display text-xl font-extrabold text-navy-900 mb-5">Tercius Marpe vs. Balanço Caseiro</h3>
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <p class="font-bold text-emerald-900 mb-1">✓ Com a Tercius Marpe Estoque</p>
+              <ul class="space-y-1.5 text-emerald-800 text-xs sm:text-sm">
+                <li>• Coletores de código de barras ágeis (zero papelada)</li>
+                <li>• Equipe externa imparcial (sem vícios ou "arredondamentos")</li>
+                <li>• Seus vendedores continuam focados no cliente e nas vendas</li>
+                <li>• Entrega da Foto do Estoque pronta para decisão de compra</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+              <p class="font-bold text-rose-900 mb-1">✕ Fazendo com a própria equipe</p>
+              <ul class="space-y-1.5 text-rose-800 text-xs sm:text-sm">
+                <li>• Custo alto com horas extras e desgaste do time comercial</li>
+                <li>• Contagem manual sujeita a falhas e códigos misturados</li>
+                <li>• Dificuldade para identificar furos ou erros internos</li>
+                <li>• Planilhas travadas e divergência persistindo na semana seguinte</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. COMO FUNCIONA EM 4 PASSOS (#05) -->
+  <section id="05" class="scroll-mt-24 py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-600 mb-2">Processo Simples e Direto</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900">Como funciona da solicitação à entrega</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slatebg-50 border border-slate-200">
+          <span class="text-xs font-extrabold text-amberbrand-600">PASSO 01</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mt-1 mb-2">Contato no WhatsApp</h3>
+          <p class="text-sm text-slate-600">Você informa o ramo da loja, bairro/shopping em Salvador e volume aproximado de peças.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slatebg-50 border border-slate-200">
+          <span class="text-xs font-extrabold text-amberbrand-600">PASSO 02</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mt-1 mb-2">Orçamento Sob Medida</h3>
+          <p class="text-sm text-slate-600">Apresentamos como funciona o processo, prazo estimado e proposta clara, sem taxas surpresa.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slatebg-50 border border-slate-200">
+          <span class="text-xs font-extrabold text-amberbrand-600">PASSO 03</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mt-1 mb-2">Contagem Organizada</h3>
+          <p class="text-sm text-slate-600">Nossa equipe vai até a loja com coletores e confere salão + depósito sem atrapalhar as vendas.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slatebg-50 border border-slate-200">
+          <span class="text-xs font-extrabold text-amberbrand-600">PASSO 04</span>
+          <h3 class="font-display text-lg font-bold text-navy-900 mt-1 mb-2">Foto do Estoque</h3>
+          <p class="text-sm text-slate-600">Você recebe o retrato limpo do que tem disponível, divergências e o que precisa repor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. PARA QUEM É VS PARA QUEM NÃO É (FILTRO CIRÚRGICO DE ICP) -->
+  <section id="para-quem" class="scroll-mt-24 py-16 sm:py-20 bg-slatebg-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-600 mb-2">Transparência &amp; Alinhamento</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mb-3">Nosso serviço é ideal para sua loja?</h2>
+        <p class="text-sm sm:text-base text-slate-600">Atuamos com foco total em nichos onde garantimos máxima precisão e agilidade com coletores.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-emerald-200 shadow-sm">
+          <h3 class="font-display text-xl font-bold text-emerald-800 mb-4">✓ Segmentos que atendemos em Salvador</h3>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Vestuário, calçados e bolsas/acessórios:</strong> lojas de shopping, franquias, lojas de fábrica e polos têxteis.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Cosméticos, perfumarias, óticas e eletrônicos:</strong> produtos embalados e identificados com código de barras.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Utilidades, papelarias, autopeças e materiais padronizados:</strong> itens organizados em prateleiras ou caixas identificáveis.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Depósitos e redes locais em Salvador - BA:</strong> que precisam de auditoria imparcial e atualização de estoque.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-rose-200 shadow-sm">
+          <h3 class="font-display text-xl font-bold text-rose-800 mb-4">✕ O que NÃO atendemos (filtro importante)</h3>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-600 font-bold mt-0.5">✕</span>
+              <span><strong>Supermercados, mercados, hortifrutis, padarias e alimentos/bebidas:</strong> não realizamos inventário do ramo alimentício.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-600 font-bold mt-0.5">✕</span>
+              <span><strong>Joias, semijoias e joalherias:</strong> não trabalhamos com contagem ou auditoria de joias e semijoias.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-600 font-bold mt-0.5">✕</span>
+              <span><strong>Produtos muito pequenos e difíceis de contar:</strong> miudezas avulsas sem código individual (ex.: bijuterias minúsculas, miçangas, parafusos a granel, aviamentos soltos).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-600 font-bold mt-0.5">✕</span>
+              <span><strong>Sistemas/planilhas ou vagas de emprego:</strong> somos serviço terceirizado de contagem física — não vendemos software ERP nem recrutamos diaristas.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. FAQ (QUEBRA DE OBJEÇÕES) -->
+  <section id="duvidas" class="scroll-mt-24 py-16 sm:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-600 mb-2">Perguntas Frequentes</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900">Dúvidas Comuns Antes de Contratar</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-slatebg-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-navy-900 text-base sm:text-lg">
+            <span>Preciso fechar a loja ou parar as vendas durante a contagem?</span>
+            <span class="text-amberbrand-600 text-xl font-bold transition-transform group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3">
+            Não. Planejamos a execução de forma organizada por setores para que sua equipe continue atendendo normalmente sem perder vendas nem sobrecarregar seus vendedores.
+          </p>
+        </details>
+
+        <details class="group bg-slatebg-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-navy-900 text-base sm:text-lg">
+            <span>Vocês contam tanto o salão de vendas quanto o depósito anexo?</span>
+            <span class="text-amberbrand-600 text-xl font-bold transition-transform group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3">
+            Sim. Fazemos a verificação física completa (salão + depósito) com coletores de código de barras próprios, garantindo a visão unificada do que existe em toda a loja.
+          </p>
+        </details>
+
+        <details class="group bg-slatebg-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-navy-900 text-base sm:text-lg">
+            <span>Quais tipos de produtos ou lojas vocês não atendem?</span>
+            <span class="text-amberbrand-600 text-xl font-bold transition-transform group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3">
+            Não atendemos supermercados/mercearias/alimentos e bebidas, não trabalhamos com joias e semijoias, e também não realizamos contagem de produtos muito pequenos e difíceis de contar (como miudezas avulsas, miçangas ou parafusos a granel). Nosso foco são lojas com itens padronizados.
+          </p>
+        </details>
+
+        <details class="group bg-slatebg-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-navy-900 text-base sm:text-lg">
+            <span>O que exatamente é entregue na "Foto do Estoque"?</span>
+            <span class="text-amberbrand-600 text-xl font-bold transition-transform group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3">
+            Você recebe um relatório objetivo mostrando exatamente o que há disponível fisicamente na loja, o levantamento de divergências encontradas e a lista prática do que precisa repor, facilitando a atualização do seu sistema e suas próximas compras.
+          </p>
+        </details>
+
+        <details class="group bg-slatebg-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-navy-900 text-base sm:text-lg">
+            <span>Como recebo o orçamento e qual a região atendida?</span>
+            <span class="text-amberbrand-600 text-xl font-bold transition-transform group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3">
+            Atendemos exclusivamente em <strong>Salvador - BA</strong>. Basta clicar no botão de WhatsApp, informar o segmento da loja, localização e volume estimado de itens para receber orientação e estimativa de orçamento rapidamente.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. CTA FINAL (#06) -->
+  <section id="06" class="scroll-mt-24 py-14 sm:py-20 bg-navy-900 text-white border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-400">Orçamento Sem Burocracia em Salvador</p>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
+        Pronto para ter controle total do seu estoque?
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        Fale agora pelo WhatsApp, informe o ramo e tamanho aproximado da sua loja e receba nossa proposta para contagem, auditoria ou balanço completo.
+      </p>
+      <div class="pt-2">
+        <button type="button" onclick="return abrirWhatsApp('cta_final')"
+                class="inline-flex items-center justify-center gap-3 bg-wpp-500 hover:bg-wpp-600 text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl transition min-h-[54px] cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+          <span>Solicitar Orçamento Pelo WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Institucional -->
+  <footer class="bg-navy-950 text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
+      <div>
+        <p class="font-display text-lg font-bold text-white">Tercius Marpe Estoque</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Contagem, Auditoria e Balanço Físico de Estoque · Salvador - BA</p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2 text-xs text-slate-400">
+        <button type="button" onclick="document.getElementById('modal-lgpd').classList.remove('hidden')"
+                class="text-amberbrand-400 hover:underline font-semibold cursor-pointer">
+          Política de Privacidade (LGPD)
+        </button>
+        <p>Versão 1 — Página de apresentação e captação em Salvador/BA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <button type="button" onclick="return abrirWhatsApp('floating_btn')" aria-label="Conversar no WhatsApp"
+          class="fixed bottom-5 right-5 z-50 bg-wpp-500 hover:bg-wpp-600 text-white px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 font-bold text-sm transition cursor-pointer">
+    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.87 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+    <span>Orçamento WhatsApp</span>
+  </button>
+
+  <!-- Modal Preview WhatsApp (Exibido enquanto WHATSAPP_NUMERO estiver pendente na v1) -->
+  <div id="modal-preview-wpp" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="font-display text-lg font-bold text-navy-900">Prévia v1 — WhatsApp em Ativação</h3>
+        <button type="button" onclick="document.getElementById('modal-preview-wpp').classList.add('hidden')" class="text-slate-500 hover:text-navy-900 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-sm leading-relaxed">
+        Esta é a <strong>primeira versão de prévia</strong> da Landing Page da <strong>Tercius Marpe Estoque</strong>. O botão (<code id="preview-cta-origem" class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CTA</code>) já dispara o evento <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">click_whatsapp</code> no DataLayer.
+      </p>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Assim que o número oficial de WhatsApp (<code class="bg-slate-100 px-1 rounded">5571...</code>) for confirmado, todos os botões passarão a abrir a conversa diretamente com mensagem pré-preenchida.
+      </p>
+      <button type="button" onclick="document.getElementById('modal-preview-wpp').classList.add('hidden')"
+              class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Modal LGPD -->
+  <div id="modal-lgpd" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="font-display text-xl font-bold text-navy-900">Política de Privacidade (LGPD)</h3>
+        <button type="button" onclick="document.getElementById('modal-lgpd').classList.add('hidden')" class="text-slate-500 hover:text-navy-900 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-sm leading-relaxed">
+        Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), as informações compartilhadas voluntariamente pelos lojistas via WhatsApp com a <strong>Tercius Marpe Estoque</strong> são utilizadas exclusivamente para elaboração de orçamento e prestação de serviços de contagem, auditoria e balanço de estoque em Salvador - BA.
+      </p>
+      <p class="text-sm leading-relaxed">
+        Esta página utiliza mensuração estatística de cliques em botões de contato para melhoria de atendimento comercial.
+      </p>
+      <button type="button" onclick="document.getElementById('modal-lgpd').classList.add('hidden')"
+              class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">Fechar</button>
+    </div>
+  </div>
+
+</body>
+</html>
